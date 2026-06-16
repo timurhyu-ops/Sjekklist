@@ -1,0 +1,97 @@
+/* Профессиональная светлая корпоративная тема */
+:root {
+    --primary-color: #004d40;
+    --secondary-color: #00796b;
+    --body-bg: #f0f4f4;
+    --card-bg: #ffffff;
+    --text-main: #263238;
+    --text-sub: #546e7a;
+    --border-color: #cfd8dc;
+    
+    --prio-lav: #90a4ae;
+    --prio-med: #ffb74d;
+    --prio-hoy: #e57373;
+}
+
+body {
+    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    background-color: var(--body-bg);
+    color: var(--text-main);
+    margin: 0; padding: 0;
+}
+
+.main-header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.header-content {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+}
+.logo-area { display: flex; align-items: center; gap: 12px; }
+.logo-area h1 { margin: 0; font-size: 1.3rem; }
+.logo-area small { color: #b2dfdb; }
+
+.user-control { display: flex; align-items: center; gap: 15px; }
+.role-pill { background: #00796b; padding: 2px 8px; border-radius: 20px; font-size: 0.8rem; }
+.btn-secondary { background: none; border: 1px solid white; color: white; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+
+.app-container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+
+/* Экран логина */
+.auth-panel { display: flex; justify-content: center; margin-top: 60px; }
+.auth-box { background: var(--card-bg); padding: 40px; border-radius: 8px; border: 1px solid var(--border-color); width: 100%; max-width: 400px; }
+.auth-box h2 { margin-top: 0; color: var(--primary-color); }
+
+/* Элементы форм */
+.form-group { margin-bottom: 15px; }
+.form-row { display: flex; gap: 15px; }
+.form-row .form-group { flex: 1; }
+label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-sub); margin-bottom: 5px; }
+input, textarea, select { width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px; box-sizing: border-box; background: #fafafa; }
+input:focus, textarea:focus, select:focus { border-color: var(--secondary-color); outline: none; background: #fff; }
+
+.btn-submit { background-color: var(--secondary-color); color: white; border: none; padding: 12px; font-weight: bold; border-radius: 4px; cursor: pointer; width: 100%; }
+.btn-submit:hover { background-color: var(--primary-color); }
+
+/* Layout для сотрудников */
+.dashboard-layout { display: flex; gap: 30px; }
+.form-sidebar { flex: 1; background: var(--card-bg); padding: 20px; border-radius: 8px; border: 1px solid var(--border-color); height: fit-content; }
+.content-area { flex: 2; }
+
+/* Карточки инцидентов (Блочная верстка под Jira) */
+.ticket-list-container { display: flex; flex-direction: column; gap: 15px; }
+.ticket-row {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.ticket-info-block { flex: 3; }
+.ticket-info-block h4 { margin: 0 0 5px 0; font-size: 1.1rem; color: var(--primary-color); }
+.meta-tags { display: flex; gap: 10px; font-size: 0.8rem; margin-top: 8px; color: var(--text-sub); }
+.prio-indicator { padding: 1px 6px; border-radius: 3px; font-weight: bold; color: white; }
+.p-Lav { background: var(--prio-lav); }
+.p-Medium { background: var(--prio-med); color: #000; }
+.p-Høy { background: var(--prio-hoy); }
+
+.ticket-status-block { flex: 1; text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.status-badge { background: #eceff1; padding: 4px 10px; border-radius: 4px; font-weight: 600; font-size: 0.85rem; }
+
+/* Фильтры и кнопки админа */
+.agent-control-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+.filter-buttons { display: flex; gap: 5px; }
+.btn-filter { background: #cfd8dc; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 600; }
+.btn-filter.active { background: var(--secondary-color); color: white; }
+.btn-action-small { background: #e0f2f1; color: var(--primary-color); border: 1px solid var(--secondary-color); padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; font-weight: bold; }
+.btn-action-small:hover { background: var(--secondary-color); color: white; }
+
+.hidden { display: none !important; }
+.alert-error { color: #d32f2f; font-size: 0.9rem; margin-top: 10px; font-weight: bold; }
+

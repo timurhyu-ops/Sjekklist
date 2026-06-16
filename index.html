@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brønnøy kommune — IT Helpdesk Enterprise</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-area">
+                <span class="logo-icon">🛡️</span>
+                <div>
+                    <h1>Brønnøy kommune</h1>
+                    <small>ITIL Incident Management Portal</small>
+                </div>
+            </div>
+            <div id="user-info" class="user-control hidden">
+                <span class="user-name" id="user-email"></span>
+                <span class="role-pill" id="user-role"></span>
+                <button id="logout-btn" class="btn-secondary">Logg ut</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <section id="auth-screen" class="auth-panel">
+            <div class="auth-box">
+                <h2>Systeminnlogging</h2>
+                <p>Vennligst logg inn med din kommunale brukerkonto.</p>
+                <form id="login-form">
+                    <input type="email" id="login-email" placeholder="fornavn.etternavn@bronnoy.kommune.no" required>
+                    <input type="password" id="login-password" placeholder="Passord" required>
+                    <button type="submit" class="btn-submit">Autentiser</button>
+                </form>
+                <p id="auth-error" class="alert-error"></p>
+            </div>
+        </section>
+
+        <section id="client-screen" class="hidden dashboard-layout">
+            <div class="form-sidebar">
+                <h3>Meld nytt IT-avvik</h3>
+                <form id="ticket-form">
+                    <div class="form-group">
+                        <label>Kort tittel</label>
+                        <input type="text" id="ticket-title" placeholder="F.eks. Får ikke logget på Public 360" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Kategori</label>
+                            <select id="ticket-category">
+                                <option value="Maskinvare">Maskinvare (PC/Skriver)</option>
+                                <option value="Programvare">Programvare / Systemer</option>
+                                <option value="Nettverk">Nettverk / VPN</option>
+                                <option value="Tilgangsstyring">Brukerkonto / Tilgang</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>ITIL Prioritet</label>
+                            <select id="ticket-priority">
+                                <option value="Lav">Lav (Enkel bruker)</option>
+                                <option value="Medium" selected>Medium (Avdeling påvirket)</option>
+                                <option value="Høy">Høy (Kritisk nedetid)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Utdypende beskrivelse</label>
+                        <textarea id="ticket-desc" placeholder="Beskriv hendelsen, gjerne med feilkode eller lokasjon..." rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Send inn hendelse</button>
+                </form>
+            </div>
+
+            <div class="content-area">
+                <h3>Mine registrerte saker</h3>
+                <div id="client-tickets-list" class="ticket-list-container"></div>
+            </div>
+        </section>
+
+        <section id="agent-screen" class="hidden">
+            <div class="agent-control-bar">
+                <h3>Saksbehandling — IT Service Desk</h3>
+                <div class="filter-buttons">
+                    <button class="btn-filter active" id="filter-all">Alle saker</button>
+                    <button class="btn-filter" id="filter-ny">Kun nye</button>
+                </div>
+            </div>
+            <div id="agent-tickets-list" class="ticket-list-container"></div>
+        </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
+
